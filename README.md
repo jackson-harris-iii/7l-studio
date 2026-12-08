@@ -61,8 +61,11 @@ photographs from 25 public Favorite/Favorites galleries and Portfolio → Music
 Events. The public sitemap establishes the gallery scope, and gallery feeds
 and paginated album results establish the photo membership. Private, unlisted,
 excluded, and video entries are left out. The browser deduplicates the combined
-view by SmugMug image ID and shows photos in batches, with a filter for each
-collection. The repository records display-size URLs, and SmugMug hosts the media.
+view by SmugMug image ID and shows photos in batches. The collection browser
+provides previews and search, and each selection has a shareable URL such as
+`/?collection=portfolio%2Fnightlife#work`. The collection key comes from the
+SmugMug path, so editing a display title keeps existing links usable. The
+repository records display-size URLs, and SmugMug hosts the media.
 
 Without an application key, the endpoint serves the dated gallery and curated
 selection with `source: curated-preview`. Refresh the snapshot after changes to
