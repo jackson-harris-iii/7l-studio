@@ -22,9 +22,18 @@
 </section>
 <div class="intro-strip"><span>Sacramento · Available to travel</span><p>Good work starts with being there.</p><span>Available for project inquiries ↗</span></div>
 <section id="work" class="section"><div class="section-head"><div><p class="eyebrow">01 / Photography</p><h2>A sense of <em>being there.</em></h2></div><p>The room. The people.<br>The moments in between.</p></div>
-<p id="portfolio-status" class="media-status" role="status">Loading selected work…</p>
-<div class="photo-grid" id="photo-grid"></div><noscript><p>Enable JavaScript to view the selected galleries and films, or <a href="https://jacksonharris.smugmug.com/LateCheckout-05-2026/Favorites">view Late Checkout Favorites</a>.</p></noscript>
-<div class="under-grid"><span>Selected photographs · 2024—2026</span><a href="https://jacksonharris.smugmug.com/LateCheckout-05-2026/Favorites" target="_blank" rel="noopener noreferrer">More from Late Checkout ↗</a></div>
+<p id="portfolio-status" class="media-status" role="status">Loading photography…</p>
+<div class="gallery-toolbar" id="gallery-toolbar" hidden>
+  <label for="gallery-collection">Collection</label>
+  <select id="gallery-collection" aria-controls="photo-grid"><option value="">All photos</option></select>
+</div>
+<div class="photo-grid" id="photo-grid"></div>
+<div class="under-grid gallery-footer">
+  <p class="media-status" id="gallery-count" role="status"></p>
+  <button type="button" id="gallery-more" aria-controls="photo-grid" hidden>Load more photos</button>
+  <a href="https://jacksonharris.smugmug.com/Portfolio" target="_blank" rel="noopener noreferrer">View portfolio on SmugMug ↗</a>
+</div>
+<noscript><p>Enable JavaScript to view the gallery here.</p></noscript>
 </section>
 <section id="films" class="section films"><div class="section-head"><div><p class="eyebrow">02 / Motion</p><h2>Some things<br>need to <em>move.</em></h2></div><p>Events, escapes, and a different perspective.<br>Press play. Stay a while.</p></div>
 <div class="video-grid" id="video-grid"></div><div class="under-grid"><span>Music, people, and places. Selected films by Jackson Harris III.</span><a href="https://www.instagram.com/stories/highlights/18031190329916377/" target="_blank" rel="noopener noreferrer">Watch the camera highlights on Instagram ↗</a></div></section>
@@ -33,5 +42,5 @@
 <section id="inquire" class="section inquiry"><p class="eyebrow">05 / Make it happen</p><h2>What have you<br>got <em>in mind?</em></h2><div class="inquiry-bottom"><p>Send me the date, location, and what you’re imagining.<br>A rough budget helps me shape the right option.</p><a class="button" href="https://www.instagram.com/jackson.harris___/" target="_blank" rel="noopener noreferrer">Inquire on Instagram <span>↗</span></a></div><p class="small">Message @jackson.harris___ to check availability and discuss a quote.</p></section>
 </main><footer><a class="wordmark" href="#top">7L<span>STUDIO</span></a><p>Photography & films by Jackson Harris III</p><a href="https://jacksonharris.smugmug.com/Idyllwild/Edited" target="_blank" rel="noopener noreferrer">Idyllwild collection ↗</a></footer>
 <dialog id="lightbox" aria-label="Enlarged photograph"><button id="close-lightbox" aria-label="Close photograph">Close ×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body></html>

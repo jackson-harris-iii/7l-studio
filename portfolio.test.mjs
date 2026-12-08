@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {once} from 'node:events';
-import {excluded,approvedURL,validateItem,createReader,selectSize,refreshPortfolio} from './smugmug.mjs';
+import {excluded,approvedURL,validateItem,createReader,selectSize,refreshPortfolio,publicGallery} from './smugmug.mjs';
 import {makeServer} from './server.mjs';
 const seed=JSON.parse(await readFile(new URL('./portfolio.json',import.meta.url),'utf8'));
 
@@ -48,9 +48,10 @@ test('refresh removes unavailable items without reverting to a stale snapshot',a
 test('server exposes only site assets and sanitized portfolio, not configuration',async(t)=>{
   const server=makeServer({apiKey:''});server.listen(0,'127.0.0.1');await once(server,'listening');t.after(()=>server.close());
   const base=`http://127.0.0.1:${server.address().port}`;
-  for(const path of ['/.env','/server.mjs','/portfolio.json','/qa/api-application.jpg'])assert.equal((await fetch(base+path)).status,404);
+  for(const path of ['/.env','/server.mjs','/portfolio.json','/gallery.json','/qa/api-application.jpg'])assert.equal((await fetch(base+path)).status,404);
   assert.equal((await fetch(base+'/',{method:'POST'})).status,405);
   const res=await fetch(base+'/api/portfolio');const data=await res.json();assert.equal(data.source,'curated-preview');assert.equal(data.videos.length,3);
+  assert.equal(data.gallery.find(album=>album.path==='/Portfolio/Nightlife').photos.length,48);
   assert.equal((await fetch(base+'/')).status,200);
 });
 
@@ -93,4 +94,17 @@ test('one unavailable Barn film is omitted without hiding other selected work',a
   assert.deepEqual(result.videos.map(v=>v.id),['r9LGWxD','BCzVTrZ']);
   assert.equal(result.photos.length,4);
   assert.equal(result.hero.id,seed.hero.id);
+});
+
+test('photo gallery rejects unrelated albums, mismatched sources, and original-size URLs',()=>{
+  const path='/Event/Favorites';
+  const entry={path,title:'Event',photos:[{id:'abc',src:`${path}/i-abc/0/signature/XL/frame-XL.jpg`}]};
+  assert.equal(publicGallery([entry])[0].photos[0].page,`https://jacksonharris.smugmug.com${path}/i-abc`);
+  for (const bad of [
+    {...entry,path:'/Event/All'},
+    {...entry,path:'/Night-Shift/Favorites'},
+    {...entry,photos:[{...entry.photos[0],src:'/Another/Favorites/i-abc/0/hash/XL/frame.jpg'}]},
+    {...entry,photos:[{...entry.photos[0],src:entry.photos[0].src.replace('/XL/','/O/')}]},
+    {...entry,photos:[{...entry.photos[0],src:`${entry.photos[0].src}?token=bad`}]},
+  ]) assert.throws(()=>publicGallery([bad]),/Unapproved gallery/);
 });

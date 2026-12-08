@@ -2,7 +2,7 @@ import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {resolve,dirname} from 'node:path';
-import {createReader,refreshPortfolio,validateItem} from './smugmug.mjs';
+import {createReader,curatedPortfolio,refreshPortfolio,validateItem} from './smugmug.mjs';
 const root=dirname(fileURLToPath(import.meta.url));
 const assets = new Map([['/',['index.html','text/html']],['/styles.css',['styles.css','text/css']],['/app.js',['app.js','text/javascript']]]);
 export function makeServer({apiKey=process.env.SMUGMUG_API_KEY,fetcher=fetch}={}) {
@@ -14,7 +14,7 @@ export function makeServer({apiKey=process.env.SMUGMUG_API_KEY,fetcher=fetch}={}
     pending=(async()=>{
       const seed=JSON.parse(await readFile(resolve(root,'portfolio.json'),'utf8'));
       [seed.hero,...seed.photos,...seed.videos].forEach(validateItem);
-      const value=reader?await refreshPortfolio(seed,reader):{...seed,source:'curated-preview'};
+      const value=reader?await refreshPortfolio(seed,reader):curatedPortfolio(seed);
       cache={value,time:Date.now()};
       return value;
     })();

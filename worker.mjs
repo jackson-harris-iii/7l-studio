@@ -1,5 +1,5 @@
 import seed from './portfolio.json' with {type:'json'};
-import {createReader,refreshPortfolio,validateItem} from './smugmug.mjs';
+import {createReader,curatedPortfolio,refreshPortfolio,validateItem} from './smugmug.mjs';
 
 export const securityHeaders = {
   'X-Content-Type-Options':'nosniff',
@@ -15,7 +15,7 @@ export function makeWorker({fetcher=fetch,now=Date.now}={}) {
     if(pending)return pending;
     pending=(async()=>{
       [seed.hero,...seed.photos,...seed.videos].forEach(validateItem);
-      const value=key?await refreshPortfolio(seed,createReader({apiKey:key,fetcher})):{...seed,source:'curated-preview'};
+      const value=key?await refreshPortfolio(seed,createReader({apiKey:key,fetcher})):curatedPortfolio(seed);
       cache={value,time:now()};
       return value;
     })();

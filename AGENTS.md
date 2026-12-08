@@ -10,6 +10,7 @@ never import private client notes, credentials, raw media, or another project's 
 - `server.mjs`: loopback preview. `worker.mjs`: Cloudflare production entry point.
 - `smugmug.mjs`: shared, read-only media validation and API reader.
 - `portfolio.json`: explicit approved media selection, not a full-account catalog.
+- `gallery.json`: public Favorite/Favorites and Portfolio photo snapshot, verified against SmugMug.
 - `build.mjs`: copies only the three public UI files to `dist/`.
 
 Keep these responsibilities separate. Prefer small functions and minimal diffs;

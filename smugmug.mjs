@@ -1,3 +1,5 @@
+import albums from './gallery.json' with {type:'json'};
+
 const allowedPaths = [
   '/7L-Studio-Films/',
   '/Idyllwild/Edited/', '/Idyllwild-1/Edited/', '/Idyllwild/Drone/Video/',
@@ -23,6 +25,29 @@ export function validateItem(item) {
   if (!approvedURL(item.page) || !approvedURL(item.src,'media') || (item.poster && !approvedURL(item.poster,'media'))) throw new Error('Unapproved media source');
   if (!new URL(item.page).pathname.endsWith(`/i-${item.id}`) || !new URL(item.src).pathname.includes(`/i-${item.id}/`)) throw new Error('Media identity mismatch');
   return item;
+}
+export function publicGallery(manifest) {
+  const paths = new Set();
+  return manifest.map(({path,title,photos}) => {
+    if (!/^\/(?:[A-Za-z0-9_-]+\/)*(?:Favorites?|Portfolio\/[A-Za-z0-9_-]+)$/i.test(path) ||
+        paths.has(path) || excluded(`${title} ${path}`)) throw new Error('Unapproved gallery');
+    paths.add(path);
+    const ids = new Set();
+    const items = photos.map(({id,src},index) => {
+      const prefix = `${path}/i-${id}/`;
+      if (!/^[A-Za-z0-9]+$/.test(id) || ids.has(id) || !src.startsWith(prefix) ||
+          !/^\d+\/[A-Za-z0-9_-]+\/(?:S|M|L|XL|X2|X3)\/[A-Za-z0-9_.%-]+\.(?:jpe?g|png|webp)$/i.test(src.slice(prefix.length)) ||
+          excluded(src)) throw new Error('Unapproved gallery photograph');
+      ids.add(id);
+      const description = `Photograph ${index+1} from ${title}`;
+      return {id, type:'photo', gallery:true, title:description, alt:description, collection:title,
+        page:`https://jacksonharris.smugmug.com${path}/i-${id}`, src:`https://photos.smugmug.com${src}`};
+    });
+    return {path, title, photos:items};
+  });
+}
+export function curatedPortfolio(seed) {
+  return {...seed, gallery:publicGallery(albums), source:'curated-preview'};
 }
 function sizeEntries(value) {
   if (!value || typeof value !== 'object') return [];
