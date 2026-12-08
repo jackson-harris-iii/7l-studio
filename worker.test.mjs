@@ -10,7 +10,8 @@ test('deployed handler serves the selection and enforces public asset boundaries
   const worker=makeWorker();
   const data=await (await worker.fetch(request('/api/portfolio'),env)).json();
   assert.equal(data.photos.length,4);assert.equal(data.videos.length,3);
-  for(const path of ['/.env','/.git/config','/worker.mjs','/portfolio.json','/qa/api-application.jpg'])assert.equal((await worker.fetch(request(path),env)).status,404);
+  assert.equal(data.gallery.find(album=>album.path==='/Portfolio/Nightlife').photos.length,48);
+  for(const path of ['/.env','/.git/config','/worker.mjs','/portfolio.json','/gallery.json','/qa/api-application.jpg'])assert.equal((await worker.fetch(request(path),env)).status,404);
   const page=await worker.fetch(request('/'),env);
   assert.equal(page.status,200);assert.match(page.headers.get('Content-Security-Policy'),/frame-ancestors 'none'/);
   assert.equal((await worker.fetch(request('/api/portfolio','POST'),env)).status,405);
@@ -24,7 +25,8 @@ test('deployed API fails closed after cache expiry and does not expose secrets',
   }});
   const privateEnv={...env,SMUGMUG_API_KEY:'private-test-secret'};
   const first=await worker.fetch(request('/api/portfolio'),privateEnv);
-  assert.equal(first.status,200);assert.equal((await first.json()).hero,null);
+  assert.equal(first.status,200);const data=await first.json();
+  assert.equal(data.hero,null);assert.equal(data.gallery,undefined);
   failed=true;time=300001;
   const second=await worker.fetch(request('/api/portfolio'),privateEnv);
   assert.equal(second.status,503);assert.equal((await second.text()).includes('private-test-secret'),false);

@@ -55,7 +55,22 @@ service was configured on this domain during setup.
 
 Video loads only on click and plays with its original soundtrack after the visitor presses Play. Other playing clips pause, and native controls let the visitor mute or adjust volume. Nothing plays automatically. Each film links to its source and full collection on SmugMug. The inquiry link opens Instagram; no booking is submitted by this website.
 
-Until a SmugMug application key is available, the endpoint serves curated public display URLs with `source: curated-preview`. These links may change. The API reader is implemented and covered by mocked tests but still requires live validation.
+The Photography section includes the existing selections and the public SmugMug
+galleries listed in `gallery.json`. The December 8, 2026 snapshot includes 1,008
+photographs from 25 public Favorite/Favorites galleries and Portfolio → Music
+Events. The public sitemap establishes the gallery scope, and gallery feeds
+and paginated album results establish the photo membership. Private, unlisted,
+excluded, and video entries are left out. The browser deduplicates the combined
+view by SmugMug image ID and shows photos in batches, with a filter for each
+collection. The repository records display-size URLs, and SmugMug hosts the media.
+
+Without an application key, the endpoint serves the dated gallery and curated
+selection with `source: curated-preview`. Refresh the snapshot after changes to
+gallery membership or visibility. Remove a gallery's entry if it becomes
+private or unlisted. Setting an application key switches the original selections
+to the live API reader. That reader does not serve the dated expanded gallery.
+Live expanded album discovery still requires separate implementation and SmugMug
+API validation.
 
 To enable live API reads, set `SMUGMUG_API_KEY` as a Cloudflare Worker secret:
 
