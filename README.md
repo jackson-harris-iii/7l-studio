@@ -46,14 +46,15 @@ The site retains `noindex,nofollow` during its initial public preview. It can be
   `wanda.ns.cloudflare.com`.
 
 The nameserver change was submitted October 2, 2026. DNS propagation and certificate
-activation must be verified before treating the custom hostnames as live. No email
-service was configured on this domain during setup.
+activation must be verified before treating the custom hostnames as live. Cloudflare Email Routing handles the public studio inquiry address.
 
 ## Media
 
 `portfolio.json` holds an explicit selection of public SmugMug photographs and video clips. It includes Idyllwild Edited and Late Checkout Favorites photographs, plus the finished `fwb recap.MP4` film (`r9LGWxD`) from the public Idyllwild-1/Edited gallery. The film opens with a plane landing and runs approximately 48 seconds. Previous individual camera clips were removed. The Nora En Pure drone pullback and finished Bob Moses recap are hosted in the public 7L-Studio-Films gallery, exported from the user-selected Photos originals. The screen recording with player controls is not used. Nightshift and ADP material is excluded by source validation. No full-account crawling or mirroring occurs.
 
-Video loads only on click and plays with its original soundtrack after the visitor presses Play. Other playing clips pause, and native controls let the visitor mute or adjust volume. Nothing plays automatically. Each film links to its source and full collection on SmugMug. The inquiry link opens Instagram; no booking is submitted by this website.
+Video loads only on click and plays with its original soundtrack after the visitor presses Play. Other playing clips pause, and native controls let the visitor mute or adjust volume. Nothing plays automatically. Each film links to its source and full collection on SmugMug. The homepage features The Barn, Late Checkout, and FWB Fest, then offers family photography in Tahoe and the Sierra. The full photo gallery stays at `/#work` and existing collection links still work. Featured covers use the same public portfolio data as the rest of the site.
+
+The inquiry section links to `hello@7lstudio.com`, a Cloudflare Email Routing address that forwards to the verified studio inbox. The email link opens a draft in the visitor’s mail app, and the address is also shown for visitors who use webmail. An inquiry requests a quote.
 
 The Photography section includes the existing selections and the public SmugMug
 galleries listed in `gallery.json`. The December 8, 2026 snapshot includes 1,008

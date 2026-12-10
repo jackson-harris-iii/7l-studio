@@ -37,8 +37,8 @@ or absolute paths for a fresh clone to work.
 - Mute video/audio before playback; keep muted unless audible playback is requested.
 - Preserve lazy video loading, keyboard access, focus restoration, and mobile layout.
 - Follow the existing 7L palette and editorial treatment in `styles.css`.
-- Keep curated preview versus live API status accurate. The inquiry link currently
-  opens Instagram; do not claim that a booking was submitted.
+- Keep curated preview versus live API status accurate. The inquiry link opens an
+  email draft; do not claim that a booking was submitted.
 
 ## Verification and delivery
 

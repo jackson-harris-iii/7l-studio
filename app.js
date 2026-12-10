@@ -171,8 +171,19 @@ function renderGallery(selected, albums) {
   window.addEventListener('popstate',renderCollection);
   renderCollection();
 }
+function renderFeatured(data) {
+  const media=new Map([...data.photos,...data.videos].map(item=>[item.id,item]));
+  for(const image of document.querySelectorAll('[data-project-image]')) {
+    const item=media.get(image.dataset.projectImage);
+    if(item)image.src=item.poster||item.src;
+  }
+  for(const anchor of document.querySelectorAll('[data-film-link]')) {
+    if(media.has(anchor.dataset.filmLink))anchor.href=`#film-${anchor.dataset.filmLink}`;
+  }
+}
 function film(item,index) {
   const card=element('article',`film-card ${item.orientation} ${index===0?'feature':''}`);
+  card.id=`film-${item.id}`;
   const frame=element('div','video-frame');
   const video=element('video');video.poster=item.poster;video.preload='none';video.playsInline=true;video.muted=true;video.defaultMuted=true;video.setAttribute('aria-label',item.title);
   const play=element('button','play-film',`Play ${item.title}`);play.type='button';play.setAttribute('aria-label',`Play ${item.title}`);
@@ -199,6 +210,10 @@ async function loadPortfolio() {
     renderGallery(data.photos, data.gallery ?? []);
     const ordered=[...data.videos].sort((a,b)=>Number(a.orientation==='portrait')-Number(b.orientation==='portrait'));
     document.querySelector('#video-grid').replaceChildren(...ordered.map(film));
+    renderFeatured(data);
+    if(window.location.hash.startsWith('#film-')) {
+      document.getElementById(window.location.hash.slice(1))?.scrollIntoView({behavior:'instant'});
+    }
     status.textContent=(data.photos.length || data.gallery?.length)?'':'The selected photographs are currently unavailable. View the portfolio on SmugMug below.';
     document.body.dataset.mediaSource=data.source;
   }catch{
