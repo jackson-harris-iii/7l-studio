@@ -34,9 +34,10 @@ function playerHarness(startUrl="https://7lstudio.com/#work") {
     nodes.push(node);return node;
   }
   const roots=new Map();
+  const lists=new Map();
   const document={createElement,
     querySelector(selector){if(!roots.has(selector))roots.set(selector,createElement('root'));return roots.get(selector);},
-    querySelectorAll(selector){assert.equal(selector,'video');return nodes.filter(n=>n.tag==='video');},
+    querySelectorAll(selector){return selector==='video'?nodes.filter(n=>n.tag==='video'):(lists.get(selector)??[]);},
   };
   const listeners=new Map(), writes=[], pushes=[];
   const window={
@@ -58,7 +59,8 @@ function playerHarness(startUrl="https://7lstudio.com/#work") {
     window.location.href=url;
     listeners.get('popstate')?.();
   }
-  return {makeFilm,renderGallery:context.renderGallery,roots,writes,pushes,pop,navigator};
+  return {makeFilm,renderGallery:context.renderGallery,renderFeatured:context.renderFeatured,
+    createElement,lists,roots,writes,pushes,pop,navigator};
 }
 
 test('film starts only on request, enables sound, and pauses the previous film',async()=>{
@@ -192,4 +194,23 @@ test('lightbox moves through the selected collection before more photos are rend
   assert.match(caption.textContent,/23 \/ 25$/);
   await lightbox.close();
   assert.equal(opener.focused,true);
+});
+
+test('featured projects use approved portfolio data and retain fallbacks for missing films',()=>{
+  const {renderFeatured,createElement,lists}=playerHarness();
+  const image=id=>Object.assign(createElement('img'),{dataset:{projectImage:id}});
+  const cover=image('bob'),late=image('late'),unavailable=image('fwb');
+  const barnLink={dataset:{filmLink:'bob'},href:'#films'};
+  const fallback={dataset:{filmLink:'fwb'},href:'#films'};
+  lists.set('[data-project-image]',[cover,late,unavailable]);
+  lists.set('[data-film-link]',[barnLink,fallback]);
+  renderFeatured({
+    photos:[{id:'late',src:'https://photos.smugmug.com/late.jpg'}],
+    videos:[{id:'bob',src:'https://videos.smugmug.com/bob.mp4',poster:'https://photos.smugmug.com/bob.jpg'}],
+  });
+  assert.equal(cover.getAttribute('src'),'https://photos.smugmug.com/bob.jpg');
+  assert.equal(late.getAttribute('src'),'https://photos.smugmug.com/late.jpg');
+  assert.equal(unavailable.getAttribute('src'),null);
+  assert.equal(barnLink.href,'#film-bob');
+  assert.equal(fallback.href,'#films');
 });
